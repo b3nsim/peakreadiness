@@ -2,8 +2,62 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json" />
+
+    <!-- Theme & App Colours -->
+    <meta name="theme-color" content="#F4F6F3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1E17" media="(prefers-color-scheme: dark)" />
+    <meta name="background-color" content="#F4F6F3" />
+
+    <!-- App Name -->
     <title>PeakReadiness</title>
+    <meta name="application-name" content="PeakReadiness" />
+    <meta name="apple-mobile-web-app-title" content="PR" />
+
+    <!-- Apple Mobile Web App -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- PWA Capable (Chrome/Android) -->
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="48x48" href="./icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="./icon-120.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="./icon-152.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="./icon-167.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+    <link rel="mask-icon" href="./icon-192.png" color="#D9FF00" />
+
+    <!-- Startup Images (iOS splash screen hint) -->
+    <link rel="apple-touch-startup-image" href="./icon-512.png" />
+
+    <!-- Description -->
+    <meta name="description" content="Training readiness for endurance athletes. Track recovery, strain, and training load." />
+
+    <!-- Format Detection -->
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Service Worker Registration -->
+    <script>
+      (function() {
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function() {
+            navigator.serviceWorker.register('./sw.js').then(function(registration) {
+              console.log('SW registered: ', registration.scope);
+            }).catch(function(err) {
+              console.log('SW registration failed: ', err);
+            });
+          });
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

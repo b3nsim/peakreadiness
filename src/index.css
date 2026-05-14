@@ -71,5 +71,16 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-color: #F4F6F3;
+    -webkit-tap-highlight-color: transparent;
   }
+}
+
+/* Hide scrollbar for horizontal scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
